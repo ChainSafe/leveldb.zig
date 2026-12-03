@@ -2,15 +2,15 @@
     .name = .leveldb,
     .version = "0.1.0",
     .fingerprint = 0x10c9e9cbf0218e9d,
-    .minimum_zig_version = "0.16.0",
+    .minimum_zig_version = "0.17.1",
     .dependencies = .{
         .leveldb = .{
             .url = "git+https://github.com/google/leveldb#ac691084fdc5546421a55b25e7653d450e5a25fb",
             .hash = "N-V-__8AAFYkDwAaCkrqWx3fY7zEKG2rp55dCDmkZYyv5zqn",
         },
         .snappy = .{
-            .url = "git+https://github.com/chainsafe/snappy.zig#713942410426051da6107a955b29f3f152815622",
-            .hash = "snappy-0.1.0-n4AaquQ4AADQScvw9-i6SJvZTTagvxmGgGKnat4T_a4e",
+            .url = "git+https://github.com/ChainSafe/snappy.zig.git#faf702dc8b0d902742d1f3be0d349ac33019f8e6",
+            .hash = "snappy-0.1.0-n4Aaqh87AAB8Zy4C2ed_OkLUdbJb4Z1y2NUjHaUAd2kq",
         },
     },
     .paths = .{

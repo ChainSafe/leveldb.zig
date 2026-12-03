@@ -73,7 +73,7 @@ pub fn build(b: *std.Build) void {
     }, .{
         .HAVE_FDATASYNC = target.result.os.tag != .windows and target.result.os.tag != .macos,
         .HAVE_FULLFSYNC = target.result.os.tag == .macos,
-        .HAVE_0_CLOEXEC = target.result.os.tag != .windows,
+        .HAVE_O_CLOEXEC = target.result.os.tag != .windows,
         .HAVE_CRC32C = false,
         .HAVE_SNAPPY = true,
         .HAVE_ZSTD = false,
@@ -108,7 +108,7 @@ pub fn build(b: *std.Build) void {
             lib.root_module.addCMacro("HAVE_FDATASYNC", "1");
         }
 
-        lib.root_module.addCMacro("HAVE_0_CLOEXEC", "1");
+        lib.root_module.addCMacro("HAVE_O_CLOEXEC", "1");
         lib.root_module.addCMacro("LEVELDB_PLATFORM_POSIX", "1");
         lib.root_module.addCSourceFiles(.{
             .root = upstream.path("."),
@@ -133,6 +133,13 @@ pub fn build(b: *std.Build) void {
         .optimize = optimize,
     });
     module.linkLibrary(lib);
+    const c = b.addTranslateC(.{
+        .root_source_file = upstream.path("include/leveldb/c.h"),
+        .target = target,
+        .optimize = optimize,
+    });
+    c.addIncludePath(upstream.path("include"));
+    module.addImport("c", c.createModule());
 
     const unit_tests = b.addTest(.{
         .root_module = module,

@@ -1,9 +1,7 @@
 ///! Zig bindings for LevelDB, a fast key-value storage library.
 ///! This module provides a safe, idiomatic Zig interface to the LevelDB C API.
 const std = @import("std");
-const leveldb = @cImport({
-    @cInclude("leveldb/c.h");
-});
+const leveldb = @import("c");
 
 // Error type for LevelDB operations
 /// Errors that can occur during LevelDB operations.
